@@ -2,52 +2,6 @@
 
 A modern AI chat application with admin dashboard for managing models, agents, and users.
 
-## ⚠️ SECURITY NOTICE - READ BEFORE DEPLOYING
-
-**🔴 CRITICAL: This application has a vulnerable architecture for production use!**
-
-### Current Security Issues:
-
-1. **API Keys Exposed in Browser**: All `VITE_` prefixed environment variables are embedded in the client-side JavaScript bundle and can be extracted by anyone using browser DevTools
-2. **Client-Side API Calls**: OpenRouter API calls are made directly from the browser (`dangerouslyAllowBrowser: true`)
-3. **No Backend Protection**: API keys and rate limiting can be bypassed by malicious users
-
-### ✅ Safe For:
-- Local development
-- Learning/educational purposes
-- Personal projects (non-production)
-
-### 🚫 NOT Safe For:
-- Production deployments
-- Public websites
-- Applications with untrusted users
-
-### 🛡️ Production Recommendations:
-
-To deploy this securely, you MUST:
-
-1. **Create a Backend API**:
-   - Use Node.js/Express, Vercel Serverless Functions, or similar
-   - Move all API keys to server-side environment variables (remove `VITE_` prefix)
-   - Proxy all OpenRouter requests through your backend
-
-2. **Implement Server-Side Security**:
-   - Server-side authentication with Clerk
-   - Server-side rate limiting
-   - Request validation and sanitization
-   - API key rotation strategy
-
-3. **Enable Supabase RLS**:
-   ```sql
-   ALTER TABLE users ENABLE ROW LEVEL SECURITY;
-   ALTER TABLE admin_models ENABLE ROW LEVEL SECURITY;
-   -- Apply to all tables
-   ```
-
-4. **Review Admin Access**: Set admin role via Clerk Dashboard → User → Public Metadata → `{"role": "admin"}`
-
----
-
 ## Features
 
 - 🤖 **Multiple AI Models** - Support for OpenRouter models (GPT-4, Claude, Gemini, etc.)
