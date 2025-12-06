@@ -1,0 +1,7 @@
+{
+  "name": "EwwChat",
+  "description": "A dark-mode capable chat interface powered by Gemini 2.5 Flash, featuring streaming responses and a sleek design.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
